@@ -4,39 +4,42 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello World! This is the Exercise5 Project.");
+        DisplayWelcomeMessage();
 
-        DisplayWelcomeText();
-        string name = PromptName();
-        int number = PromptNumber();
-        int squaredNumber = squared(number);
+        string userName = PromptUserName();
+        int userNumber = PromptUserNumber();
+        int squaredNumber = SquareNumber(userNumber);
 
-        DisplayResult(name, squaredNumber);
+        DisplayResult(userName, squaredNumber);
     }
 
-    static void DisplayWelcomeText()
+    static void DisplayWelcomeMessage()
     {
-        Console.WriteLine("Welcome to the Programm!");
+        Console.WriteLine("Welcome to the program!");
     }
-    static string PromptName()
+
+    static string PromptUserName()
     {
-        Console.Write("What is your name? ");
+        Console.Write("Please enter your name: ");
         string name = Console.ReadLine();
         return name;
     }
-    static int PromptNumber()
+
+    static int PromptUserNumber()
     {
-        Console.Write("What is your favorite Number? ");
+        Console.Write("Please enter your favorite number: ");
         int number = int.Parse(Console.ReadLine());
         return number;
     }
-    static int squared(int number)
+
+    static int SquareNumber(int number)
     {
         int square = number * number;
         return square;
     }
+
     static void DisplayResult(string name, int square)
     {
-        Console.WriteLine($"{name}, your favorite number squared is {square}.");
+        Console.WriteLine($"{name}, the square of your number is {square}");
     }
 }
